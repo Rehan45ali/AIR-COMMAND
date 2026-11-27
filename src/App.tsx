@@ -17,7 +17,8 @@ import {
   Activity,
   Compass,
   CheckCircle2,
-  AlertTriangle
+  AlertTriangle,
+  FileDown
 } from 'lucide-react';
 
 import {
@@ -40,6 +41,7 @@ import { Dashboard } from './components/Dashboard';
 import { VoiceAssistantBar } from './components/VoiceAssistantBar';
 import { PythonHub } from './components/PythonHub';
 import { soundFx } from './lib/soundFx';
+import { downloadTechnicalReportPdf } from './lib/pdfReportGenerator';
 
 export default function App() {
   // Profiles state
@@ -415,6 +417,20 @@ export default function App() {
                 }`}
               />
               <span>{systemState}</span>
+            </button>
+
+            {/* Quick PDF Report Download Button */}
+            <button
+              onClick={() => {
+                downloadTechnicalReportPdf();
+                soundFx.playClick();
+                addActionNotification('Downloaded GestureMouse_AI_Technical_Report.pdf');
+              }}
+              className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold flex items-center space-x-1.5 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/50 text-cyan-300 transition-colors"
+              title="Download detailed PDF report (Code, Uses, Advantages & Disadvantages)"
+            >
+              <FileDown className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">PDF Report</span>
             </button>
 
             {/* Toggle Virtual Reticle Visibility */}
